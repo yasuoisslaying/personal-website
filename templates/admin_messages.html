@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Admin — Messages{% endblock %}
+{% block content %}
+<header class="nav">
+    <div class="nav-inner">
+        <a href="/" class="nav-logo">MY<span class="dot">.</span></a>
+        <nav class="nav-links">
+            <a href="/">Back to site</a>
+        </nav>
+    </div>
+</header>
+
+<main class="section">
+    <div class="container">
+        <div class="section-head">
+            <span class="section-num">∑</span>
+            <h2>Contact Messages ({{ messages|length }})</h2>
+        </div>
+
+        {% if not messages %}
+        <p class="lead muted">No messages yet.</p>
+        {% else %}
+        <div class="messages-list">
+            {% for m in messages %}
+            <article class="card">
+                <div class="card-head">
+                    <h3>{{ m.name }} <span class="muted">&lt;{{ m.email }}&gt;</span></h3>
+                    <span class="muted">{{ m.created_at.strftime('%Y-%m-%d %H:%M UTC') }}</span>
+                </div>
+                {% if m.subject %}<p class="card-sub">{{ m.subject }}</p>{% endif %}
+                <p style="white-space: pre-wrap;">{{ m.message }}</p>
+            </article>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</main>
+{% endblock %}

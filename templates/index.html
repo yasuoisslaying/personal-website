@@ -1,0 +1,259 @@
+{% extends "base.html" %}
+
+{% block content %}
+<header class="nav">
+    <div class="nav-inner">
+        <a href="#hero" class="nav-logo">MY<span class="dot">.</span></a>
+        <nav class="nav-links">
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+            <a href="{{ url_for('download_cv') }}" class="btn btn-ghost btn-sm">CV</a>
+        </nav>
+        <button class="nav-toggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<main>
+    <!-- HERO -->
+    <section id="hero" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <p class="hero-eyebrow">// hello, world</p>
+                <h1 class="hero-title">
+                    I'm <span class="accent">{{ owner.name.split(' ')[0] }}</span>.<br>
+                    I build <span class="accent">data systems</span> that learn.
+                </h1>
+                <p class="hero-tagline">{{ owner.tagline }}</p>
+                <div class="hero-cta">
+                    <a href="#projects" class="btn btn-primary">View Projects</a>
+                    <a href="{{ url_for('download_cv') }}" class="btn btn-ghost">Download CV</a>
+                    <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+                </div>
+                <div class="hero-meta">
+                    <span><strong>Location:</strong> {{ owner.location }}</span>
+                    <span><strong>Email:</strong> <a href="mailto:{{ owner.email }}">{{ owner.email }}</a></span>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="avatar" aria-hidden="true">
+                    <span>MY</span>
+                </div>
+                <div class="terminal" aria-hidden="true">
+                    <div class="terminal-bar">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <pre class="terminal-body"><code>$ whoami
+mostafa.yasser
+
+$ cat profile.json
+{
+  "role": "CE Senior @ Nile University",
+  "focus": "data engineering",
+  "stack": ["python", "sql", "pytorch"],
+  "current": "Behavioral Digital Twin"
+}
+
+$ status
+&gt; available for internships ✓</code></pre>
+                </div>
+            </div>
+        </div>
+        <a href="#about" class="scroll-cue" aria-label="Scroll down">
+            <span></span>
+        </a>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-num">01</span>
+                <h2>About</h2>
+            </div>
+            <p class="lead">{{ summary }}</p>
+        </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="section section-alt">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-num">02</span>
+                <h2>Education</h2>
+            </div>
+            {% for ed in education %}
+            <div class="card">
+                <div class="card-head">
+                    <h3>{{ ed.school }}</h3>
+                    <span class="muted">{{ ed.period }}</span>
+                </div>
+                <p class="card-sub">{{ ed.degree }}</p>
+                <p>{{ ed.details }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-num">03</span>
+                <h2>Experience</h2>
+            </div>
+            {% for job in experience %}
+            <div class="card">
+                <div class="card-head">
+                    <h3>{{ job.role }}</h3>
+                    <span class="muted">{{ job.period }}</span>
+                </div>
+                <p class="card-sub">{{ job.company }}</p>
+                <p class="muted-italic">{{ job.summary }}</p>
+                <ul class="bullet-list">
+                    {% for h in job.highlights %}
+                    <li>{{ h }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section section-alt">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-num">04</span>
+                <h2>Projects</h2>
+            </div>
+
+            {% for p in projects %}
+            <article class="project {% if p.featured %}project-featured{% endif %}">
+                {% if p.featured %}<span class="badge">Featured</span>{% endif %}
+                <h3>{{ p.title }}</h3>
+                <p class="card-sub">{{ p.subtitle }}</p>
+                <p class="muted-italic">{{ p.tagline }}</p>
+                <ul class="bullet-list">
+                    {% for h in p.highlights %}
+                    <li>{{ h }}</li>
+                    {% endfor %}
+                </ul>
+                <div class="chip-row">
+                    {% for t in p.tech %}
+                    <span class="chip">{{ t }}</span>
+                    {% endfor %}
+                </div>
+                {% if p.repo or p.demo %}
+                <div class="link-row">
+                    {% if p.repo %}<a href="{{ p.repo }}" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">Repo</a>{% endif %}
+                    {% if p.demo %}<a href="{{ p.demo }}" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">Demo</a>{% endif %}
+                </div>
+                {% endif %}
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-num">05</span>
+                <h2>Skills</h2>
+            </div>
+            <div class="skills-grid">
+                {% for group in skills %}
+                <div class="skill-group">
+                    <h4>{{ group.category }}</h4>
+                    <div class="chip-row">
+                        {% for item in group['items'] %}
+                        <span class="chip">{{ item }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications" class="section section-alt">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-num">06</span>
+                <h2>Certifications</h2>
+            </div>
+            <ul class="cert-list">
+                {% for c in certifications %}
+                <li>
+                    <span class="cert-title">{{ c.title }}</span>
+                    <span class="muted">{{ c.issuer }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-num">07</span>
+                <h2>Contact</h2>
+            </div>
+            <p class="lead">
+                Open to data engineering internships, collaboration on AI/ML projects,
+                or anything interesting. Drop a message below or email
+                <a href="mailto:{{ owner.email }}">{{ owner.email }}</a>.
+            </p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                <div class="flash-stack">
+                    {% for category, msg in messages %}
+                    <div class="flash flash-{{ category }}">{{ msg }}</div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            {% endwith %}
+
+            <form class="contact-form" method="POST" action="{{ url_for('contact') }}">
+                {{ form.csrf_token }}
+                <div class="form-row">
+                    <label>
+                        Name
+                        {{ form.name(required=True, minlength=2, maxlength=120) }}
+                    </label>
+                    <label>
+                        Email
+                        {{ form.email(required=True, maxlength=200) }}
+                    </label>
+                </div>
+                <label>
+                    Subject <span class="muted">(optional)</span>
+                    {{ form.subject(maxlength=200) }}
+                </label>
+                <label>
+                    Message
+                    {{ form.message(rows=5, required=True, minlength=10) }}
+                </label>
+                {{ form.submit(class="btn btn-primary") }}
+            </form>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <p>&copy; <span id="year"></span> {{ owner.name }}. Built with Flask.</p>
+        <p class="muted">
+            <a href="mailto:{{ owner.email }}">{{ owner.email }}</a>
+        </p>
+    </div>
+</footer>
+{% endblock %}
